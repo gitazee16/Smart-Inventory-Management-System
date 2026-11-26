@@ -1,0 +1,12 @@
+{
+  "name": "smarta-inventory",
+  "private": true,
+  "description": "Build tooling untuk aset frontend SMARTA (Tailwind CSS).",
+  "scripts": {
+    "build:css": "tailwindcss -i resources/css/app.css -o public/assets/css/app.css --minify",
+    "watch:css": "tailwindcss -i resources/css/app.css -o public/assets/css/app.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

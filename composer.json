@@ -1,0 +1,21 @@
+{
+    "name": "smarta/inventory",
+    "description": "SMARTA Inventory Management System - Simplify Your Stock Management",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        },
+        "files": [
+            "app/Helpers/functions.php",
+            "app/Helpers/format.php"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

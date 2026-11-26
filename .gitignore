@@ -1,0 +1,36 @@
+# Environment & rahasia
+.env
+.env.*
+!.env.example
+!.env.testing.example
+
+# Dependensi
+/vendor/
+/node_modules/
+
+# Log & file sementara
+/storage/*.log
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/exports/*
+!/storage/exports/.gitkeep
+/storage/cache/*
+/storage/screenshots/
+
+# Upload pengguna
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# Editor & OS
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Build tool
+/public/assets/css/app.css.map
+
+# Paket publikasi (dibangun lokal, tidak di-commit)
+/dist/

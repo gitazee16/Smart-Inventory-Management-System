@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../fonts/inter-latin.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@layer base {
+    body {
+        @apply bg-slate-50 text-slate-800 antialiased;
+    }
+
+    :focus-visible {
+        @apply outline-none ring-2 ring-brand-400 ring-offset-2 ring-offset-white;
+    }
+}
+
+@layer components {
+    /* Tombol */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg border border-transparent px-3.5 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-primary {
+        @apply bg-brand-600 text-white shadow-sm hover:bg-brand-700;
+    }
+
+    .btn-secondary {
+        @apply border-slate-200 bg-white text-slate-700 shadow-sm hover:bg-slate-50;
+    }
+
+    .btn-danger {
+        @apply border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100;
+    }
+
+    .btn-ghost {
+        @apply text-slate-600 hover:bg-slate-100;
+    }
+
+    .btn-sm {
+        @apply px-2.5 py-1.5 text-xs;
+    }
+
+    /* Form */
+    .label {
+        @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600;
+    }
+
+    .input {
+        @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200;
+    }
+
+    .help {
+        @apply mt-1 text-xs text-slate-500;
+    }
+
+    /* Kartu */
+    .card {
+        @apply rounded-xl border border-slate-200 bg-white shadow-card;
+    }
+
+    /* Tabel */
+    .table-shell {
+        @apply overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-card;
+    }
+
+    .data-table {
+        @apply min-w-full text-left text-sm;
+    }
+
+    .data-table thead th {
+        @apply whitespace-nowrap bg-slate-50 px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500;
+    }
+
+    .data-table tbody td {
+        @apply border-t border-slate-100 px-4 py-3 text-slate-700;
+    }
+
+    .data-table tbody tr:hover {
+        @apply bg-slate-50/70;
+    }
+
+    /* Navigasi sidebar */
+    .nav-group-label {
+        @apply px-3 pb-1 pt-4 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400;
+    }
+
+    .nav-link {
+        @apply flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900;
+    }
+
+    .nav-link-active {
+        @apply bg-brand-50 text-brand-700 hover:bg-brand-50 hover:text-brand-700;
+    }
+
+    /* Badge */
+    .badge {
+        @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold ring-1 ring-inset;
+    }
+
+    .badge-success {
+        @apply bg-emerald-50 text-emerald-700 ring-emerald-600/20;
+    }
+
+    .badge-warning {
+        @apply bg-amber-50 text-amber-700 ring-amber-600/20;
+    }
+
+    .badge-danger {
+        @apply bg-rose-50 text-rose-700 ring-rose-600/20;
+    }
+
+    .badge-neutral {
+        @apply bg-slate-100 text-slate-600 ring-slate-500/20;
+    }
+
+    .badge-info {
+        @apply bg-sky-50 text-sky-700 ring-sky-600/20;
+    }
+
+    /* Flash toast */
+    .toast {
+        @apply pointer-events-auto flex items-start gap-3 rounded-xl border bg-white p-3 shadow-lg;
+    }
+
+    .toast-success {
+        @apply border-emerald-200 text-emerald-800;
+    }
+
+    .toast-error {
+        @apply border-rose-200 text-rose-800;
+    }
+}
