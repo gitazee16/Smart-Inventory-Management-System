@@ -1,8 +1,60 @@
 # SMARTA — Inventory Management System
 
-Aplikasi inventori PHP native (tanpa framework) dengan Tailwind CSS, MySQL, dan arsitektur MVC sederhana. Fokus: pencatatan stok yang dapat diaudit, pemisahan akses Admin/Staff, laporan, dan export.
+**Simplify Your Stock Management** — aplikasi inventori PHP native (tanpa framework) dengan Tailwind CSS, MySQL, dan arsitektur MVC sederhana. Setiap perubahan stok dicatat pada ledger yang dapat diaudit, dengan pemisahan akses Admin/Staff, laporan, dan export.
+
+![PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4?logo=php&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white) ![Tests](https://img.shields.io/badge/tests-1037%20passing-2ea44f) ![License](https://img.shields.io/badge/license-proprietary-lightgrey)
 
 > **Status:** seluruh 10 fase roadmap selesai dan diuji. Hasil pengujian nyata ada di [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md).
+
+---
+
+## Tangkapan Layar
+
+| Login | Dashboard |
+| :---: | :---: |
+| ![Halaman login](docs/screenshots/login.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+
+| Master data barang | Form transaksi stok |
+| :---: | :---: |
+| ![Daftar barang](docs/screenshots/products.png) | ![Form transaksi](docs/screenshots/transaction-form.png) |
+
+<p align="center">
+  <img src="docs/screenshots/dashboard-mobile.png" alt="Dashboard pada layar mobile" width="280">
+  <br>
+  <em>Dashboard pada layar 375px — sidebar berubah menjadi drawer</em>
+</p>
+
+## Dokumentasi
+
+Seluruh dokumen teknis tersedia di folder [`docs/`](docs/README.md), dengan urutan baca yang disarankan pada indeks tersebut.
+
+| Dokumen | Isi |
+|---|---|
+| [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) | Latar belakang, ruang lingkup, kebutuhan, dan keputusan desain. |
+| [`docs/DATABASE_DESIGN.md`](docs/DATABASE_DESIGN.md) | ERD, skema tabel, index, dan aturan integritas data. |
+| [`docs/FEATURE_MATRIX.md`](docs/FEATURE_MATRIX.md) | Matriks fitur dan hak akses Admin/Staff per modul. |
+| [`docs/IMPLEMENTATION_ROADMAP.md`](docs/IMPLEMENTATION_ROADMAP.md) | Rencana 10 fase beserta status penyelesaian. |
+| [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md) | Lingkungan uji, rincian 1037 assertion, dan temuan yang diperbaiki. |
+| [`docs/DEPLOYMENT_FILES.md`](docs/DEPLOYMENT_FILES.md) | Berkas yang boleh/tidak boleh dipublikasikan beserta alasan keamanannya. |
+
+## Daftar Isi
+
+1. [Fitur](#1-fitur)
+2. [Kebutuhan sistem](#2-kebutuhan-sistem)
+3. [Struktur folder](#3-struktur-folder)
+4. [Instalasi di Laragon (Windows)](#4-instalasi-di-laragon-windows)
+5. [Instalasi di XAMPP](#5-instalasi-di-xampp)
+6. [Konfigurasi `.env`](#6-konfigurasi-env)
+7. [Database](#7-database)
+8. [Menjalankan aplikasi](#8-menjalankan-aplikasi)
+9. [Akun demo & hak akses](#9-akun-demo--hak-akses)
+10. [Alur kerja utama](#10-alur-kerja-utama)
+11. [Aset frontend](#11-aset-frontend)
+12. [Pengujian](#12-pengujian)
+13. [Deployment shared hosting](#13-deployment-shared-hosting)
+14. [Keamanan](#14-keamanan)
+15. [Troubleshooting](#15-troubleshooting)
+16. [Batasan & pengembangan lanjutan](#16-batasan--pengembangan-lanjutan)
 
 ---
 
@@ -35,7 +87,8 @@ Tidak ada dependency Composer wajib. `vendor/` hanya berisi autoloader/aset bila
 SMARTA/
 ├── app/                 # bootstrap, Config, Controllers, Core, Helpers, Middleware, Services
 ├── database/            # migrate.php, seed.php, setup_test.php, reconcile.php, migrations/, seeders/
-├── docs/                # PROJECT_PLAN, DATABASE_DESIGN, FEATURE_MATRIX, ROADMAP, TEST_REPORT
+├── deploy/              # manifest.php + build_release.php (paket rilis)
+├── docs/                # PROJECT_PLAN, DATABASE_DESIGN, FEATURE_MATRIX, ROADMAP, TEST_REPORT, DEPLOYMENT_FILES
 ├── public/              # document root: index.php, router.php, .htaccess, assets/
 ├── resources/           # views/ (PHP), css/ (sumber Tailwind), js/
 ├── routes/web.php       # daftar route + middleware
@@ -262,5 +315,9 @@ Risiko yang masih perlu ditangani di level operasional: HTTPS/redirect, 2FA, bac
 - Belum ada email (reset password dilakukan manual oleh Admin), 2FA, atau password history.
 - Belum ada uji beban; performa diuji dengan `EXPLAIN` pada dataset kecil.
 - Kandidat lanjutan: FULLTEXT search, streaming export, pecahan kuantitas, REST API, notifikasi email/WhatsApp, multi-gudang.
-#   S M A R T A  
- 
+
+---
+
+## Lisensi
+
+Proyek ini bersifat **proprietary** (lihat `composer.json`). Tidak ada lisensi open-source yang diberikan; hubungi pemilik repositori sebelum menggunakan atau mendistribusikan kode ini.
